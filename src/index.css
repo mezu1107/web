@@ -1,0 +1,135 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 222 47% 11%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 222 47% 11%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 47% 11%;
+
+    --primary: 205 90% 48%;
+    --primary-foreground: 0 0% 100%;
+    --primary-glow: 195 100% 70%;
+
+    --secondary: 200 100% 97%;
+    --secondary-foreground: 215 60% 20%;
+
+    --muted: 205 60% 96%;
+    --muted-foreground: 215 16% 47%;
+
+    --accent: 190 95% 55%;
+    --accent-foreground: 215 60% 15%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 214 32% 91%;
+    --input: 214 32% 91%;
+    --ring: 222 80% 22%;
+
+    --radius: 0.75rem;
+
+    --gradient-primary: linear-gradient(135deg, hsl(205 90% 55%) 0%, hsl(190 95% 65%) 100%);
+    --gradient-hero: linear-gradient(135deg, hsl(200 100% 96%) 0%, hsl(195 100% 88%) 50%, hsl(205 90% 75%) 100%);
+    --gradient-accent: linear-gradient(135deg, hsl(190 95% 55%) 0%, hsl(170 95% 60%) 100%);
+    --gradient-subtle: linear-gradient(180deg, hsl(200 100% 98%) 0%, hsl(0 0% 100%) 100%);
+
+    --shadow-elegant: 0 20px 60px -20px hsl(205 90% 48% / 0.25);
+    --shadow-glow: 0 0 60px hsl(195 100% 70% / 0.5);
+    --shadow-card: 0 4px 20px -4px hsl(205 50% 40% / 0.08);
+
+    --transition-smooth: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .dark {
+    --background: 222 47% 6%;
+    --foreground: 210 40% 98%;
+    --card: 222 47% 9%;
+    --card-foreground: 210 40% 98%;
+    --popover: 222 47% 9%;
+    --popover-foreground: 210 40% 98%;
+    --primary: 210 100% 56%;
+    --primary-foreground: 222 47% 11%;
+    --primary-glow: 199 89% 48%;
+    --secondary: 217 33% 17%;
+    --secondary-foreground: 210 40% 98%;
+    --muted: 217 33% 17%;
+    --muted-foreground: 215 20% 65%;
+    --accent: 199 89% 48%;
+    --accent-foreground: 0 0% 100%;
+    --border: 217 33% 17%;
+    --input: 217 33% 17%;
+    --ring: 210 100% 56%;
+  }
+}
+
+@layer base {
+  * { @apply border-border; }
+  body { @apply bg-background text-foreground; font-family: 'Inter', system-ui, sans-serif; }
+  h1, h2, h3, h4 { @apply font-bold tracking-tight; }
+}
+
+@layer utilities {
+  .gradient-primary { background: var(--gradient-primary); }
+  .gradient-hero { background: var(--gradient-hero); }
+  .gradient-accent { background: var(--gradient-accent); }
+  .text-gradient {
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .shadow-elegant { box-shadow: var(--shadow-elegant); }
+  .shadow-glow { box-shadow: var(--shadow-glow); }
+  .shadow-card { box-shadow: var(--shadow-card); }
+  .transition-smooth { transition: var(--transition-smooth); }
+
+  /* Card hover gradient glow: white -> teal -> pink -> sky blue */
+  .card-hover-glow {
+    position: relative;
+    isolation: isolate;
+    transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.35s ease;
+  }
+  .card-hover-glow::before {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(135deg, #ffffff 0%, #2dd4bf 35%, #ec4899 65%, #38bdf8 100%);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+            mask-composite: exclude;
+    opacity: 0;
+    transition: opacity 0.35s ease;
+    pointer-events: none;
+    z-index: 1;
+  }
+  .card-hover-glow::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: linear-gradient(135deg, rgba(255,255,255,0.10) 0%, rgba(45,212,191,0.10) 35%, rgba(236,72,153,0.10) 65%, rgba(56,189,248,0.12) 100%);
+    opacity: 0;
+    transition: opacity 0.35s ease;
+    pointer-events: none;
+    z-index: 0;
+  }
+  .card-hover-glow:hover { transform: translateY(-3px); box-shadow: 0 18px 40px -18px rgba(56,189,248,0.45); }
+  .card-hover-glow:hover::before,
+  .card-hover-glow:hover::after { opacity: 1; }
+  .card-hover-glow > * { position: relative; z-index: 2; }
+}
+
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.animate-fade-up { animation: fade-up 0.6s ease-out both; }
